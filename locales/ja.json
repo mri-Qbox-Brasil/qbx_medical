@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "出血多量で死亡しました..."
+        "bled_out": "出血多量で死亡しました...",
+        "not_online": "プレイヤーはオンラインではありません"
     },
     "success": {
         "wounds_healed": "傷が治療されました！"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) が死亡しました",
-        "death_log_message": "%s が %s を **%s** で殺しました (%s)"
+        "death_log_message": "%s が %s を **%s** で殺しました (%s)",
+        "last_stand_log_message": "%s が %s を **%s** でダウンさせました (%s)"
     }
 }

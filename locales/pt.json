@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Esvaíste-te em sangue..."
+        "bled_out": "Esvaíste-te em sangue...",
+        "not_online": "O jogador não está online"
     },
     "success": {
         "wounds_healed": "Os teus ferimentos foram curados!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) foi morto",
-        "death_log_message": "%s foi morto %s com uma **%s** (%s)"
+        "death_log_message": "%s matou %s com uma **%s** (%s)",
+        "last_stand_log_message": "%s derrubou %s com uma **%s** (%s)"
     }
 }

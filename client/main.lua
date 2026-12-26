@@ -14,6 +14,7 @@ Injuries = {}
 for bodyPartKey in pairs(sharedConfig.bodyParts) do
     local bodyPartStateBag = BODY_PART_STATE_BAG_PREFIX .. bodyPartKey
     Injuries[bodyPartKey] = playerState[bodyPartStateBag]
+    if Injuries[bodyPartKey] then NumInjuries += 1 end
     AddStateBagChangeHandler(bodyPartStateBag, ('player:%s'):format(cache.serverId), function(_, _, value)
         Injuries[bodyPartKey] = value
     end)
@@ -36,6 +37,10 @@ end
 DeathState = playerState[DEATH_STATE_STATE_BAG] or sharedConfig.deathState.ALIVE
 
 AddStateBagChangeHandler(DEATH_STATE_STATE_BAG, ('player:%s'):format(cache.serverId), function(_, _, value)
+    -- The server echoes every change back, so last stand can arrive again after the player has died.
+    if DeathState == sharedConfig.deathState.DEAD and value == sharedConfig.deathState.LAST_STAND then return end
+    -- A change made right before a logout is echoed after it.
+    if not CharacterLoaded and value ~= sharedConfig.deathState.ALIVE then return end
     DeathState = value
 end)
 
@@ -151,6 +156,8 @@ local function resetMinorInjuries()
     doLimbAlert()
 end
 
+exports('ResetMinorInjuries', resetMinorInjuries)
+
 local function resetAllInjuries()
     for bodyPartKey in pairs(sharedConfig.bodyParts) do
         SetInjury(bodyPartKey, nil)
@@ -209,12 +216,21 @@ CreateThread(function()
     end
 end)
 
+---heals all injuries and removes their visible effects.
+function ClearAilments()
+    ClearPedBloodDamage(cache.ped)
+    SetPlayerSprint(cache.playerId, true)
+    resetAllInjuries()
+    ResetPedMovementClipset(cache.ped, 0.0)
+end
+
 ---Revives player, healing all injuries
 RegisterNetEvent('qbx_medical:client:playerRevived', function()
     if DeathState ~= sharedConfig.deathState.ALIVE then
         local pos = GetEntityCoords(cache.ped, true)
         NetworkResurrectLocalPlayer(pos.x, pos.y, pos.z, GetEntityHeading(cache.ped), true, false)
         SetDeathState(sharedConfig.deathState.ALIVE)
+        DeathTime = 0
         SetEntityInvincible(cache.ped, false)
         EndLastStand()
     end
@@ -222,11 +238,8 @@ RegisterNetEvent('qbx_medical:client:playerRevived', function()
     TriggerEvent('police:client:DeEscort')
     SetEntityMaxHealth(cache.ped, 200)
     SetEntityHealth(cache.ped, 200)
-    ClearPedBloodDamage(cache.ped)
-    SetPlayerSprint(cache.playerId, true)
-    resetAllInjuries()
-    ResetPedMovementClipset(cache.ped, 0.0)
-    TriggerServerEvent('hud:server:RelieveStress', 100)
+    ClearAilments()
+    TriggerServerEvent('hud:server:RelieveStress', 100, true)
     exports.qbx_core:Notify(locale('info.healthy'), 'inform')
-    LocalPlayer.state.invBusy = false
+    LocalPlayer.state.invBusy = QBX.PlayerData.metadata.ishandcuffed or false
 end)

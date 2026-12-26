@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Du bist ausgeblutet..."
+        "bled_out": "Du bist ausgeblutet...",
+        "not_online": "Der Spieler ist nicht online"
     },
     "success": {
         "wounds_healed": "Deine Wunden wurden geheilt!"
@@ -14,7 +15,7 @@
         "many_places": "Du hast schmerzen an verschiedenen Stellen...",
         "bleed_alert": "Du bist %s",
         "revive_player_a": "Belebe einen Spieler oder dich selbst (Admin Only)",
-        "player_id": "Spieler ID (may be empty)",
+        "player_id": "Spieler-ID (kann leer bleiben)",
         "pain_level": "Setzt dein oder eines Spielers schmerzlevel (Admin Only)",
         "kill": "Töte einen Spieler oder dich selbst (Admin Only)",
         "heal_player_a": "Keile einen Spieler oder dich selbst (Admin Only)"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) is gestorben",
-        "death_log_message": "%s tötete %s mit einer/einem **%s** (%s)"
+        "death_log_message": "%s tötete %s mit einer/einem **%s** (%s)",
+        "last_stand_log_message": "%s hat %s mit einer/einem **%s** (%s) kampfunfähig gemacht"
     }
 }
