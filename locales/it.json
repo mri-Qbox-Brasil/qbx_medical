@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Sei dissanguato..."
+        "bled_out": "Sei dissanguato...",
+        "not_online": "Il giocatore non è online"
     },
     "success": {
         "wounds_healed": "Le tue ferite sono state guarite!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) è morto",
-        "death_log_message": "%s ha ucciso %s con **%s** (%s)"
+        "death_log_message": "%s ha ucciso %s con **%s** (%s)",
+        "last_stand_log_message": "%s ha messo a terra %s con **%s** (%s)"
     }
 }

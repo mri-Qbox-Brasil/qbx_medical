@@ -41,6 +41,12 @@ AddStateBagChangeHandler(DEATH_STATE_STATE_BAG, nil, function(bagName, _, value)
         if value == sharedConfig.deathState.ALIVE then
             respawning[playerId] = nil
         end
+    elseif playerId ~= 0 and value ~= sharedConfig.deathState.ALIVE then
+        -- A change made right before a logout arrives after the reset on logout.
+        SetTimeout(0, function()
+            if exports.qbx_core:GetPlayer(playerId) then return end
+            Player(playerId).state:set(DEATH_STATE_STATE_BAG, sharedConfig.deathState.ALIVE, true)
+        end)
     end
 end)
 
@@ -106,10 +112,7 @@ if GetResourceState('monitor') ~= 'missing' then
         AddEventHandler('txAdmin:events:playerHealed', function(eventData)
             if GetInvokingResource() ~= 'monitor' or type(eventData) ~= 'table' then return end
             local target = eventData.target
-            if type(target) == 'number' then
-                revivePlayer(target)
-                heal(target)
-            end
+            if type(target) == 'number' then revivePlayer(target) end
         end)
     else
         lib.print.info(('txAdmin %s integration enabled (Legacy API)'):format(TX_VERSION))
@@ -121,10 +124,7 @@ if GetResourceState('monitor') ~= 'missing' then
         AddEventHandler('txAdmin:events:healedPlayer', function(eventData)
             if GetInvokingResource() ~= 'monitor' or type(eventData) ~= 'table' then return end
             local target = eventData.id
-            if type(target) == 'number' then
-                revivePlayer(target)
-                heal(target)
-            end
+            if type(target) == 'number' then revivePlayer(target) end
         end)
     end
 end
@@ -230,7 +230,15 @@ lib.callback.register('qbx_medical:server:respawn', function(source)
 		respawning[source] = nil
 		return false
 	end
+	-- The player can be revived or log out while a hook waits.
+	if respawning[source] ~= respawnToken then return false end
 	TriggerEvent('qbx_medical:server:playerRespawned', source)
+	-- Whoever handles the respawn cancels the event if there is no place for the player.
+	if WasEventCanceled() then
+		respawning[source] = nil
+		TriggerEvent('qbx_medical:server:respawnRefused', source)
+		return false
+	end
 	SetTimeout(30000, function()
 		if respawning[source] == respawnToken then respawning[source] = nil end
 	end)
@@ -238,9 +246,17 @@ lib.callback.register('qbx_medical:server:respawn', function(source)
 end)
 
 lib.callback.register('qbx_medical:server:log', function(_, event, message)
+	if type(event) ~= 'string' or type(message) ~= 'string' then return end
+
 	logger.log({source = 'qbx_medical', event = event, message = message})
 end)
 
 AddEventHandler('playerDropped', function()
 	respawning[source] = nil
+end)
+
+AddEventHandler('qbx_core:server:playerLoggedOut', function(playerId)
+	respawning[playerId] = nil
+	-- Saves nothing, as the character is already unloaded.
+	Player(playerId).state:set(DEATH_STATE_STATE_BAG, sharedConfig.deathState.ALIVE, true)
 end)

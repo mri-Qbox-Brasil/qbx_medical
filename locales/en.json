@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "You have bled out..."
+        "bled_out": "You have bled out...",
+        "not_online": "Player not online"
     },
     "success": {
         "wounds_healed": "Your wounds have been healed!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) is dead",
-        "death_log_message": "%s has killed %s with a **%s** (%s)"
+        "death_log_message": "%s has killed %s with a **%s** (%s)",
+        "last_stand_log_message": "%s has downed %s with a **%s** (%s)"
     }
 }

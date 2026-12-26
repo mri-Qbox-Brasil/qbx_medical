@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Þér hefur blætt út..."
+        "bled_out": "Þér hefur blætt út...",
+        "not_online": "Leikmaðurinn er ekki á netinu"
     },
     "success": {
         "wounds_healed": "Sár þín hafa verið gróin!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) er dáinn",
-        "death_log_message": "%s has killed %s með **%s** (%s)"
+        "death_log_message": "%s drap %s með **%s** (%s)",
+        "last_stand_log_message": "%s sló %s niður með **%s** (%s)"
     }
 }

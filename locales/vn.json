@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Bạn đang bị chảy máu..."
+        "bled_out": "Bạn đang bị chảy máu...",
+        "not_online": "Người chơi không trực tuyến"
     },
     "success": {
         "wounds_healed": "Vết thương của bạn đã lành"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) đã chết",
-        "death_log_message": "%s đã giết %s bằng một **%s** (%s)"
+        "death_log_message": "%s đã giết %s bằng một **%s** (%s)",
+        "last_stand_log_message": "%s đã hạ gục %s bằng một **%s** (%s)"
     }
 }

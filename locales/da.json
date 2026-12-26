@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Du er blødt ud..."
+        "bled_out": "Du er blødt ud...",
+        "not_online": "Spilleren er ikke online"
     },
     "success": {
         "wounds_healed": "Dine sår er helet!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) er død",
-        "death_log_message": "%s har dræbt %s med et **%s** (%s)"
+        "death_log_message": "%s har dræbt %s med et **%s** (%s)",
+        "last_stand_log_message": "%s har slået %s ned med et **%s** (%s)"
     }
 }

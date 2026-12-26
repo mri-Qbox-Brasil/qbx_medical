@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Kan kaybettiniz..."
+        "bled_out": "Kan kaybettiniz...",
+        "not_online": "Oyuncu çevrimiçi değil"
     },
     "success": {
         "wounds_healed": "Yaralarınız iyileştirildi!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) öldü",
-        "death_log_message": "%s **%s** (%s) ile %s'i öldürdü"
+        "death_log_message": "%s, %s adlı oyuncuyu **%s** (%s) ile öldürdü",
+        "last_stand_log_message": "%s, %s adlı oyuncuyu **%s** (%s) ile yere serdi"
     }
 }

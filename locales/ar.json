@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "لقد نزفت"
+        "bled_out": "لقد نزفت",
+        "not_online": "اللاعب غير متصل"
     },
     "success": {
         "wounds_healed": "لقد التئمت جروحك"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) ميت",
-        "death_log_message": "%s قتل %s ب **%s** (%s)"
+        "death_log_message": "%s قتل %s ب **%s** (%s)",
+        "last_stand_log_message": "%s أسقط %s أرضًا ب **%s** (%s)"
     }
 }

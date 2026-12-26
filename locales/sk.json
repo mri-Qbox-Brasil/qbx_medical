@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Vykrvácal si..."
+        "bled_out": "Vykrvácal si...",
+        "not_online": "Hráč nie je online"
     },
     "success": {
         "wounds_healed": "Tvoje rany sú zahojené!"
@@ -48,6 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) je mrtvý",
-        "death_log_message": "%s zabil %s s **%s** (%s)"
+        "death_log_message": "%s zabil %s s **%s** (%s)",
+        "last_stand_log_message": "%s zneschopnil %s s **%s** (%s)"
     }
 }
